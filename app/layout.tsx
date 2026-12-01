@@ -35,8 +35,6 @@ export const metadata: Metadata = {
     "EV charging network India",
     "Electric car charging",
     "EV infrastructure",
-    "Charging station near me",
-    "Topup Chargers",
   ],
 
   authors: [
@@ -48,17 +46,12 @@ export const metadata: Metadata = {
 
   creator: "Topup",
   publisher: "Topup",
-
   category: "Technology",
 
   formatDetection: {
     telephone: false,
     email: false,
     address: false,
-  },
-
-  alternates: {
-    canonical: "/",
   },
 
   robots: {
@@ -76,31 +69,25 @@ export const metadata: Metadata = {
     },
   },
 
-openGraph: {
-  type: "website",
-  locale: "en_IN",
-  url: "https://topupchargers.com",
-  siteName: "Topup",
-  title: "Topup | EV Charging Network in India",
-  description:
-    "Powering India's electric future with reliable DC fast charging infrastructure.",
-  images: [
-    {
-      url: "/og-image.jpg",
-      width: 1200,
-      height: 630,
-      alt: "Topup EV Charging Network",
-    },
-  ],
-},
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    siteName: "Topup",
 
-twitter: {
-  card: "summary_large_image",
-  title: "Topup | EV Charging Network",
-  description:
-    "Reliable DC fast charging infrastructure for India's electric future.",
-  images: ["/og-image.jpg"],
-},
+    images: [
+      {
+        url: "/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Topup EV Charging Network",
+      },
+    ],
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    images: ["/og-image.jpg"],
+  },
 
   appleWebApp: {
     capable: true,

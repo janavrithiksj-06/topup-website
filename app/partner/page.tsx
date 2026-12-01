@@ -1,7 +1,6 @@
-"use client";
-
+import type { Metadata } from "next";
 import Link from "next/link";
-import { motion } from "framer-motion";
+
 import {
   ArrowRight,
   Building2,
@@ -10,6 +9,23 @@ import {
   Network,
   CheckCircle2,
 } from "lucide-react";
+
+import PartnerMotion from "@/components/PartnerMotion";
+
+export const metadata: Metadata = {
+  title: "Partner with Topup",
+  description:
+    "Partner with Topup to build EV charging infrastructure through location, fleet, franchise and network partnerships.",
+  alternates: {
+    canonical: "/partner",
+  },
+  openGraph: {
+    title: "Partner with Topup",
+    description:
+      "Partner with Topup to build EV charging infrastructure through location, fleet, franchise and network partnerships.",
+    url: "https://topupchargers.com/partner",
+  },
+};
 
 const partnershipOptions = [
   {
@@ -91,24 +107,28 @@ const steps = [
   },
 ];
 
+const reasonsToPartner = [
+  "Strategic charging locations",
+  "Fleet-focused infrastructure",
+  "Reliable charging experience",
+  "Long-term partnerships",
+  "Growing EV network",
+  "Focused on South India and beyond",
+];
+
 export default function PartnerPage() {
   return (
     <main className="bg-white text-[#111]">
-      {/* =========================================================
-          HERO
-      ========================================================= */}
-
-      <section data-navbar-theme="light" className="relative overflow-hidden bg-[#F7F5F1]">
+      {/* HERO */}
+      <section
+        data-navbar-theme="light"
+        className="relative overflow-hidden bg-[#F7F5F1]"
+      >
         <div className="mx-auto max-w-[1500px] px-6 pb-24 pt-32 md:px-10 md:pb-28 md:pt-40 lg:px-14 lg:pb-36">
           <div className="grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-            >
+            <PartnerMotion delay={0}>
               <div className="mb-7 flex items-center gap-4">
                 <span className="h-px w-10 bg-[#FF8000]" />
-
                 <span className="text-[10px] font-semibold uppercase tracking-[0.28em] text-black/50">
                   Partner with Topup
                 </span>
@@ -119,12 +139,10 @@ export default function PartnerPage() {
                 <br />
                 <span className="text-black/35">with us.</span>
               </h1>
-            </motion.div>
+            </PartnerMotion>
 
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.15 }}
+            <PartnerMotion
+              delay={0.15}
               className="max-w-lg lg:pb-2"
             >
               <p className="text-base leading-7 text-black/60 md:text-lg md:leading-8">
@@ -139,7 +157,6 @@ export default function PartnerPage() {
                   className="group inline-flex items-center gap-6 bg-[#111] px-6 py-4 text-[11px] font-semibold uppercase tracking-[0.16em] text-white transition hover:bg-[#FF8000] hover:text-black"
                 >
                   Explore partnerships
-
                   <ArrowRight
                     size={15}
                     strokeWidth={1.8}
@@ -152,7 +169,6 @@ export default function PartnerPage() {
                   className="group inline-flex items-center gap-3 border-b border-black/25 pb-2 pt-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-black/70 transition hover:border-black hover:text-black"
                 >
                   Talk to us
-
                   <ArrowRight
                     size={14}
                     strokeWidth={1.7}
@@ -160,18 +176,16 @@ export default function PartnerPage() {
                   />
                 </Link>
               </div>
-            </motion.div>
+            </PartnerMotion>
           </div>
         </div>
       </section>
 
-      {/* =========================================================
-          PARTNERSHIP OPTIONS
-      ========================================================= */}
-
+      {/* PARTNERSHIP OPTIONS */}
       <section
         id="partnership-options"
-        data-navbar-theme="light" className="scroll-mt-20 px-6 py-24 md:px-10 lg:px-14 lg:py-32"
+        data-navbar-theme="light"
+        className="scroll-mt-20 px-6 py-24 md:px-10 lg:px-14 lg:py-32"
       >
         <div className="mx-auto max-w-[1500px]">
           <div className="max-w-3xl">
@@ -196,15 +210,10 @@ export default function PartnerPage() {
               const Icon = option.icon;
 
               return (
-                <motion.div
+                <PartnerMotion
                   key={option.number}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-60px" }}
-                  transition={{
-                    duration: 0.65,
-                    delay: index * 0.06,
-                  }}
+                  delay={index * 0.06}
+                  animateOnScroll
                 >
                   <Link
                     href={option.href}
@@ -234,7 +243,6 @@ export default function PartnerPage() {
 
                     <div className="mt-8 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-black/60 transition-colors group-hover:text-[#FF8000]">
                       Learn more
-
                       <ArrowRight
                         size={14}
                         strokeWidth={1.7}
@@ -242,18 +250,18 @@ export default function PartnerPage() {
                       />
                     </div>
                   </Link>
-                </motion.div>
+                </PartnerMotion>
               );
             })}
           </div>
         </div>
       </section>
 
-      {/* =========================================================
-          HOW IT WORKS
-      ========================================================= */}
-
-      <section data-navbar-theme="light"className="bg-[#F7F5F1] px-6 py-24 md:px-10 lg:px-14 lg:py-32">
+      {/* HOW IT WORKS */}
+      <section
+        data-navbar-theme="light"
+        className="bg-[#F7F5F1] px-6 py-24 md:px-10 lg:px-14 lg:py-32"
+      >
         <div className="mx-auto max-w-[1500px]">
           <div className="grid gap-16 lg:grid-cols-[0.7fr_1.3fr] lg:gap-24">
             <div>
@@ -300,10 +308,7 @@ export default function PartnerPage() {
         </div>
       </section>
 
-      {/* =========================================================
-          LOCATION PARTNERSHIP
-      ========================================================= */}
-
+      {/* LOCATION PARTNERSHIP */}
       <section className="bg-[#111] px-6 py-24 text-white md:px-10 lg:px-14 lg:py-32">
         <div className="mx-auto max-w-[1500px]">
           <div className="grid gap-16 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24">
@@ -328,7 +333,6 @@ export default function PartnerPage() {
                 className="group mt-9 inline-flex items-center gap-4 border-b border-white/20 pb-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/75 transition hover:border-[#FF8000] hover:text-white"
               >
                 Explore location partnership
-
                 <ArrowRight
                   size={14}
                   strokeWidth={1.7}
@@ -363,11 +367,11 @@ export default function PartnerPage() {
         </div>
       </section>
 
-      {/* =========================================================
-          WHY TOPUP
-      ========================================================= */}
-
-      <section data-navbar-theme="light"className="px-6 py-24 md:px-10 lg:px-14 lg:py-32">
+      {/* WHY TOPUP */}
+      <section
+        data-navbar-theme="light"
+        className="px-6 py-24 md:px-10 lg:px-14 lg:py-32"
+      >
         <div className="mx-auto max-w-[1500px]">
           <div className="max-w-3xl">
             <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-black/40">
@@ -382,14 +386,7 @@ export default function PartnerPage() {
           </div>
 
           <div className="mt-16 grid gap-x-10 gap-y-12 border-t border-black/10 pt-10 md:grid-cols-2 lg:grid-cols-3">
-            {[
-              "Strategic charging locations",
-              "Fleet-focused infrastructure",
-              "Reliable charging experience",
-              "Long-term partnerships",
-              "Growing EV network",
-              "Focused on South India and beyond",
-            ].map((item) => (
+            {reasonsToPartner.map((item) => (
               <div key={item} className="flex gap-4">
                 <CheckCircle2
                   size={18}
@@ -406,10 +403,7 @@ export default function PartnerPage() {
         </div>
       </section>
 
-      {/* =========================================================
-          FINAL CTA
-      ========================================================= */}
-
+      {/* FINAL CTA */}
       <section className="bg-[#FF8000] px-6 py-24 md:px-10 lg:px-14 lg:py-32">
         <div className="mx-auto max-w-[1500px]">
           <div className="max-w-5xl">
@@ -433,7 +427,6 @@ export default function PartnerPage() {
               className="group mt-9 inline-flex items-center gap-7 bg-black px-7 py-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-white transition hover:bg-white hover:text-black"
             >
               Talk to Topup
-
               <ArrowRight
                 size={15}
                 strokeWidth={1.8}

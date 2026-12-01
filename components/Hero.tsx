@@ -277,6 +277,33 @@ export default function Hero() {
               />
             </Link>
           </motion.div>
+          {/* APP DOWNLOAD LINKS */}
+<motion.div
+  {...reveal(0.5, 12)}
+  className="mt-8 flex flex-wrap items-center gap-3"
+>
+  <a
+    href="https://apps.apple.com/in/app/topup-charging/id6829631875"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Download Topup on the App Store"
+    className="inline-flex items-center rounded-md border border-white/20 bg-white/5 px-4 py-2.5 text-xs text-white transition-all hover:border-[#FF8000] hover:bg-white/10"
+  >
+    <span className="mr-2"></span>
+    iOS
+  </a>
+
+  <a
+    href="https://play.google.com/store/apps/details?id=com.topupcharging.ev&pcampaignid=web_share"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Get Topup on Google Play"
+    className="inline-flex items-center rounded-md border border-white/20 bg-white/5 px-4 py-2.5 text-xs text-white transition-all hover:border-[#FF8000] hover:bg-white/10"
+  >
+    <span className="mr-2">▶</span>
+    Android
+  </a>
+</motion.div>
         </div>
       </div>
 
@@ -342,16 +369,6 @@ export default function Hero() {
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
-            <span className="hidden text-[8px] uppercase tracking-[0.28em] text-white/30 sm:block">
-              Explore
-            </span>
-
-            <span
-              aria-hidden="true"
-              className="h-7 w-px bg-white/25"
-            />
-          </div>
         </div>
       </motion.div>
 
